@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWC Madurai | Tamil 99 Typing Master</title>
+<style>
+:root{--navy:#14213d;--blue:#2457a7;--gold:#f4b942;--bg:#f3f6fb;--green:#16834a;--red:#c43d3d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Tamil",sans-serif;color:#172033}
+header{background:linear-gradient(120deg,#14213d,#2457a7);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:1px}header p{margin:7px 0 0;color:#e8eefb}
+main{max-width:1050px;margin:22px auto;padding:0 14px}.panel{background:white;border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #15294a12}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select,button{font-size:16px;border-radius:9px;padding:10px 14px;border:1px solid #ccd5e3;background:white}
+button{background:var(--blue);color:white;border:0;cursor:pointer}button.secondary{background:#e9eef8;color:#19345f}button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{background:#eef3fb;border-radius:10px;padding:10px 16px;min-width:110px;text-align:center}.stat b{display:block;font-size:22px;color:var(--blue)}
+.practice{text-align:center}.prompt{font-size:clamp(22px,4vw,32px);font-weight:bold;margin:12px 0;color:#243b63}.target{font-size:clamp(52px,9vw,82px);font-weight:bold;color:#14213d;min-height:95px}
+.hint{color:#53627a;margin:6px 0 14px}.typed{font-size:26px;min-height:38px;color:var(--green);font-weight:bold}
+.keyboard{display:grid;gap:7px;margin-top:14px}.keyrow{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+.key{min-width:42px;flex:1;max-width:75px;height:58px;border:1px solid #cbd4e2;border-radius:8px;background:#f9fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 #cbd4e2}
+.key .latin{font-size:12px;color:#718096}.key .tamil{font-size:23px;font-weight:bold;color:#18345f}
+.key.active{background:#fff0bd;border-color:#e3a91d;box-shadow:0 0 0 3px #f4b94255}.key.good{background:#dff5e8;border-color:var(--green)}.key.bad{background:#ffe4e4;border-color:var(--red)}
+.spacekey{max-width:300px;min-width:180px}.message{min-height:28px;font-weight:bold;margin-top:10px}.green{color:var(--green)}.red{color:var(--red)}
+footer{text-align:center;color:#66748b;font-size:13px;padding:12px}
+@media(max-width:600px){.key{min-width:26px;height:50px}.key .tamil{font-size:17px}.key .latin{font-size:10px}.keyrow{gap:3px}}
+
+.login-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#101d38,#2457a7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:min(390px,100%);background:white;border-radius:18px;padding:28px;box-shadow:0 18px 55px #0005;text-align:center}
+.login-card h2{margin:0 0 6px;color:#18345f}.login-card p{color:#64748b;margin:0 0 20px}
+.login-card input{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+.login-card button{width:100%;margin-top:8px;padding:13px}
+.login-error{color:#c43d3d;min-height:22px;margin-top:10px;font-weight:bold}
+
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+ <div class="login-card">
+  <h2>MWC MADURAI</h2>
+  <p>TAMIL 99 TYPING MASTER</p>
+  <form id="loginForm">
+   <input id="loginUser" type="text" placeholder="User ID" autocomplete="username" required>
+   <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password" required>
+   <button type="submit">Login / திறக்கவும்</button>
+  </form>
+  <div class="login-error" id="loginError" aria-live="polite"></div>
+ </div>
+</div>
+
+<header><h1>MWC MADURAI</h1><p>TAMIL 99 TYPING MASTER · BEGINNER LEVEL</p></header>
+<main>
+<section class="panel row">
+ <div><b>பயிற்சி வகுப்பு</b><br><small>முதலில் உயிரெழுத்து, பின்னர் மெய்யெழுத்து</small></div>
+ <select id="lesson" aria-label="பயிற்சி வகுப்பு">
+  <option value="vowels">உயிரெழுத்துகள்</option>
+  <option value="consonants">மெய்யெழுத்துகள்</option>
+  <option value="all">அனைத்து அடிப்படை விசைகள்</option>
+ </select>
+ <button id="restart" class="secondary">மீண்டும் தொடங்கு</button>
+</section>
+<section class="panel practice">
+ <div class="prompt" id="instruction">கீழே காட்டும் தமிழ் எழுத்துக்கான ஆங்கில விசையை அழுத்துங்கள்</div>
+ <div class="target" id="target">அ</div>
+ <div class="hint" id="hint">Keyboard-ல் எந்த Key என்பதைத் தேடி அழுத்தவும்.</div>
+ <div class="typed" id="typed"> </div>
+ <div class="message" id="message" aria-live="polite"></div>
+ <div class="row" style="justify-content:center;margin-top:12px">
+  <button id="next" disabled>அடுத்த எழுத்து</button>
+  <button id="show" class="secondary">விசையை காட்டு</button>
+ </div>
+</section>
+<section class="panel">
+ <div class="row"><b>தமிழ்99 விசைப்பலகை வரைபடம்</b><small>மஞ்சள் = இப்போது அழுத்த வேண்டிய விசை</small></div>
+ <div class="keyboard" id="keyboard"></div>
+</section>
+<section class="panel stats">
+ <div class="stat">சரியானவை<b id="correct">0</b></div>
+ <div class="stat">தவறுகள்<b id="wrong">0</b></div>
+ <div class="stat">முன்னேற்றம்<b id="progress">0 / 12</b></div>
+ <div class="stat">துல்லியம்<b id="accuracy">100%</b></div>
+</section>
+<section class="panel">
+ <b>பயிற்சி குறிப்பு</b>
+ <p style="line-height:1.7;margin-bottom:0">இந்தப் பயிற்சி மென்பொருள் தமிழ்99 அடிப்படை விசை இடங்களை கற்றுக்கொடுக்கிறது. கணினியில் தனியாக தமிழ்99 Keyboard நிறுவ வேண்டியதில்லை. இந்தப் பக்கத்திலேயே விசையை அழுத்திப் பயிற்சி செய்யலாம். தற்போது உயிரெழுத்து, மெய்யெழுத்து மற்றும் புள்ளி (்) விசைகள் உள்ளன. Shift மூலம் வரும் கிரந்த எழுத்துகள் அடுத்த கட்டத்தில் சேர்க்கப்படும்.</p>
+</section>
+</main>
+<footer>MWC Madurai · Tamil 99 Typing Practice</footer>
+<script>
+
+document.getElementById('loginForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const u=document.getElementById('loginUser').value.trim();
+ const p=document.getElementById('loginPass').value;
+ if(u==='mwcmadurai' && p==='Boss'){
+  document.getElementById('loginOverlay').style.display='none';
+ }else{
+  document.getElementById('loginError').textContent='User ID அல்லது Password தவறு. மீண்டும் முயற்சிக்கவும்.';
+  document.getElementById('loginPass').value='';
+ }
+});
+
+const rows = [
+ [{k:'q',t:'ஆ'},{k:'w',t:'ஈ'},{k:'e',t:'ஊ'},{k:'r',t:'ஐ'},{k:'t',t:'ஏ'},{k:'y',t:'ள'},{k:'u',t:'ற'},{k:'i',t:'ன'},{k:'o',t:'ட'},{k:'p',t:'ண'},{k:'[',t:'ச'},{k:']',t:'ஞ'}],
+ [{k:'a',t:'அ'},{k:'s',t:'இ'},{k:'d',t:'உ'},{k:'f',t:'்'},{k:'g',t:'எ'},{k:'h',t:'க'},{k:'j',t:'ப'},{k:'k',t:'ம'},{k:'l',t:'த'},{k:';',t:'ந'},{k:"'",t:'ய'}],
+ [{k:'z',t:'ஔ'},{k:'x',t:'ஓ'},{k:'c',t:'ஒ'},{k:'v',t:'வ'},{k:'b',t:'ங'},{k:'n',t:'ல'},{k:'m',t:'ர'},{k:',',t:','},{k:'.',t:'.'},{k:'/',t:'ழ'}]
+];
+const vowelKeys=['a','s','d','q','w','e','r','t','z','x','c'];
+const consonantKeys=['h','b','[',']','o','p','y','u','i','l',';','j','k',"'",'v','n','m','/'];
+const map={}; rows.flat().forEach(x=>map[x.k]=x.t);
+map.f='்';
+let sequence=[],index=0,correct=0,wrong=0,answered=false;
+const $=id=>document.getElementById(id);
+function buildKeyboard(){
+ const root=$('keyboard');root.innerHTML='';
+ rows.forEach(row=>{
+  const line=document.createElement('div');line.className='keyrow';
+  row.forEach(item=>{
+   const el=document.createElement('div');el.className='key';el.id='key-'+CSS.escape(item.k);
+   el.innerHTML=`<span class="latin">${item.k.toUpperCase()}</span><span class="tamil">${item.t}</span>`;
+   line.appendChild(el);
+  });root.appendChild(line);
+ });
+ const line=document.createElement('div');line.className='keyrow';
+ const f=document.createElement('div');f.className='key';f.id='key-f';f.innerHTML='<span class="latin">F</span><span class="tamil">்</span>';line.appendChild(f);
+ const space=document.createElement('div');space.className='key spacekey';space.innerHTML='<span class="latin">SPACE</span><span class="tamil">இடைவேளை</span>';line.appendChild(space);root.appendChild(line);
+}
+function start(){
+ const type=$('lesson').value;
+ sequence=type==='vowels'?vowelKeys.slice():type==='consonants'?consonantKeys.concat(['f']):vowelKeys.concat(consonantKeys,['f']);
+ index=0;correct=0;wrong=0;answered=false;updateStats();showTarget();
+}
+function showTarget(){
+ answered=false;$('next').disabled=true;$('message').textContent='';$('message').className='message';$('typed').textContent='';
+ const key=sequence[index];$('target').textContent=map[key];$('hint').textContent='இந்த எழுத்தை உருவாக்கும் விசையை Keyboard-ல் அழுத்துங்கள்.';
+ document.querySelectorAll('.key').forEach(k=>k.classList.remove('active','good','bad'));
+ const el=document.getElementById('key-'+CSS.escape(key));if(el)el.classList.add('active');
+ $('progress').textContent=`${index+1} / ${sequence.length}`;
+}
+function updateStats(){
+ $('correct').textContent=correct;$('wrong').textContent=wrong;
+ $('accuracy').textContent=(correct+wrong?Math.round(correct/(correct+wrong)*100):100)+'%';
+ $('progress').textContent=`${Math.min(index+1,sequence.length)} / ${sequence.length}`;
+}
+function press(key){
+ if(answered)return;
+ key=key.toLowerCase();const expected=sequence[index];
+ if(key===expected){
+  correct++;answered=true;$('typed').textContent=map[expected];
+  $('message').textContent='சரியான விசை! மிகவும் நன்று.';$('message').className='message green';
+  document.getElementById('key-'+CSS.escape(expected)).classList.add('good');
+  $('next').disabled=false;
+ }else{
+  wrong++;$('message').textContent='மீண்டும் முயற்சி செய்யுங்கள். சரியான விசையைத் தேடுங்கள்.';$('message').className='message red';
+  const wrongEl=document.getElementById('key-'+CSS.escape(key));if(wrongEl){wrongEl.classList.add('bad');setTimeout(()=>wrongEl.classList.remove('bad'),450);}
+ }
+ updateStats();
+}
+document.addEventListener('keydown',e=>{
+ // Allow normal typing while the login screen is visible.
+ const login=document.getElementById('loginOverlay');
+ if(login && login.style.display!=='none') return;
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key===' '){e.preventDefault();return;}
+ if(e.key.length===1 && (map[e.key.toLowerCase()]||e.key.toLowerCase()==='f')){e.preventDefault();press(e.key);}
+});
+$('next').addEventListener('click',()=>{
+ if(index<sequence.length-1){index++;showTarget();updateStats();}
+ else{$('target').textContent='✓';$('hint').textContent='இந்தப் பயிற்சி முடிந்தது!';$('message').textContent=`வாழ்த்துகள்! ${correct} சரி · ${wrong} தவறு`;$('message').className='message green';$('next').disabled=true;document.querySelectorAll('.key').forEach(k=>k.classList.remove('active'));}
+});
+$('restart').addEventListener('click',start);$('lesson').addEventListener('change',start);
+$('show').addEventListener('click',()=>{$('hint').textContent=`சரியான விசை: ${sequence[index].toUpperCase()} · ${map[sequence[index]]}`;});
+buildKeyboard();start();
+</script>
+</body>
+</html>

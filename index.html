@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MWC Madurai | Tamil 99 Typing Master (Full)</title>
+<style>
+:root{--navy:#14213d;--blue:#2457a7;--gold:#f4b942;--bg:#f3f6fb;--green:#16834a;--red:#c43d3d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Tamil",sans-serif;color:#172033}
+header{background:linear-gradient(120deg,#14213d,#2457a7);color:white;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(22px,4vw,34px);letter-spacing:1px}
+header p{margin:7px 0 0;color:#e8eefb}
+main{max-width:1080px;margin:22px auto;padding:0 14px}
+.panel{background:white;border-radius:15px;padding:18px;margin-bottom:16px;box-shadow:0 4px 18px #15294a12}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+select,button{font-size:16px;border-radius:9px;padding:10px 14px;border:1px solid #ccd5e3;background:white}
+button{background:var(--blue);color:white;border:0;cursor:pointer}
+button.secondary{background:#e9eef8;color:#19345f}
+button.success{background:var(--green);color:white}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{background:#eef3fb;border-radius:10px;padding:10px 16px;min-width:110px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--blue)}
+.practice{text-align:center}
+.prompt{font-size:clamp(20px,3.5vw,30px);font-weight:bold;margin:10px 0;color:#243b63}
+.target{font-size:clamp(50px,9vw,80px);font-weight:bold;color:#14213d;min-height:95px}
+.hint{color:#53627a;margin:6px 0 12px}
+.typed{font-size:26px;min-height:38px;color:var(--green);font-weight:bold}
+.keyboard{display:grid;gap:7px;margin-top:14px}
+.keyrow{display:flex;justify-content:center;gap:6px;flex-wrap:nowrap}
+.key{min-width:42px;flex:1;max-width:75px;height:58px;border:1px solid #cbd4e2;border-radius:8px;background:#f9fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 0 #cbd4e2}
+.key .latin{font-size:11px;color:#718096}
+.key .tamil{font-size:21px;font-weight:bold;color:#18345f}
+.key.active{background:#fff0bd;border-color:#e3a91d;box-shadow:0 0 0 3px #f4b94255}
+.key.good{background:#dff5e8;border-color:var(--green)}
+.key.bad{background:#ffe4e4;border-color:var(--red)}
+.spacekey{max-width:300px;min-width:180px}
+.message{min-height:28px;font-weight:bold;margin-top:10px}
+.green{color:var(--green)}.red{color:var(--red)}
+footer{text-align:center;color:#66748b;font-size:13px;padding:12px}
+@media(max-width:600px){
+  .key{min-width:26px;height:50px}
+  .key .tamil{font-size:16px}
+  .key .latin{font-size:9px}
+  .keyrow{gap:3px}
+}
+.login-overlay{position:fixed;inset:0;background:linear-gradient(135deg,#101d38,#2457a7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-overlay.hidden{display:none}
+.login-card{width:min(390px,100%);background:white;border-radius:18px;padding:28px;box-shadow:0 18px 55px #0005;text-align:center}
+.login-card h2{margin:0 0 6px;color:#18345f}
+.login-card p{color:#64748b;margin:0 0 20px}
+.login-card input{display:block;width:100%;padding:13px;margin:10px 0;border:1px solid #cbd5e1;border-radius:9px;font-size:16px}
+.login-card button{width:100%;margin-top:8px;padding:13px}
+.login-error{color:#c43d3d;min-height:22px;margin-top:10px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="login-overlay" id="loginOverlay">
+ <div class="login-card">
+  <h2>MWC MADURAI</h2>
+  <p>TAMIL 99 TYPING MASTER</p>
+  <form id="loginForm" novalidate>
+   <input id="loginUser" type="text" inputmode="text" placeholder="User ID" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+   <input id="loginPass" type="password" inputmode="text" placeholder="Password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+   <button type="submit">Login / திறக்கவும்</button>
+  </form>
+  <div class="login-error" id="loginError" aria-live="polite"></div>
+ </div>
+</div>
+
+<header>
+ <h1>MWC MADURAI</h1>
+ <p>TAMIL 99 TYPING MASTER · FULL BASIC &amp; ADVANCED PRACTICE</p>
+</header>
+
+<main>
+<section class="panel row">
+ <div>
+  <b>பயிற்சி வகுப்பு</b><br>
+  <small>சரியாக அடித்தவுடன் அடுத்த எழுத்திற்கு தானாகச் செல்லும் · Shift மூலம் வரும் விசைகளும் உள்ளன</small>
+ </div>
+ <select id="lesson" aria-label="பயிற்சி வகுப்பு">
+  <option value="vowels">1. உயிரெழுத்துகள் (அ - ஔ)</option>
+  <option value="consonants">2. மெய்யெழுத்துகள் (க் - ன்)</option>
+  <option value="uyirmei_ka">3. க-வரிசை உயிர்மெய் (க - கௌ)</option>
+  <option value="grantha">4. கிரந்த எழுத்துகள் (Shift)</option>
+  <option value="words">5. அடிப்படை தமிழ் சொற்கள்</option>
+  <option value="all">6. அனைத்து விசைகளும்</option>
+ </select>
+ <label style="display:flex;align-items:center;gap:6px;font-size:15px">
+  <input type="checkbox" id="shiftToggle"> Shift Map காட்டு
+ </label>
+ <button id="restart" class="secondary">மீண்டும் தொடங்கு</button>
+</section>
+
+<section class="panel practice">
+ <div class="prompt" id="instruction">கீழே காட்டும் தமிழ் எழுத்துக்கான விசையை அழுத்துங்கள்</div>
+ <div class="target" id="target">அ</div>
+ <div class="hint" id="hint">Keyboard-ல் எந்த Key என்பதைத் தேடி அழுத்தவும்.</div>
+ <div class="typed" id="typed"></div>
+ <div class="message" id="message" aria-live="polite"></div>
+ <div class="row" style="justify-content:center;margin-top:12px">
+  <button id="nextLesson" class="success" style="display:none">அடுத்த வகுப்பு (Next Lesson) →</button>
+  <button id="show" class="secondary">விசையை காட்டு</button>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="row">
+  <b>தமிழ்99 விசைப்பலகை வரைபடம்</b>
+  <small>மஞ்சள் = இப்போது அழுத்த வேண்டிய விசை · Shift விசைகளுக்கு Shift அழுத்தவும்</small>
+ </div>
+ <div class="keyboard" id="keyboard"></div>
+</section>
+
+<section class="panel stats">
+ <div class="stat">சரியானவை<b id="correct">0</b></div>
+ <div class="stat">தவறுகள்<b id="wrong">0</b></div>
+ <div class="stat">முன்னேற்றம்<b id="progress">0 / 11</b></div>
+ <div class="stat">துல்லியம்<b id="accuracy">100%</b></div>
+</section>
+
+<section class="panel">
+ <b>பயிற்சி குறிப்பு</b>
+ <p style="line-height:1.7;margin-bottom:0">
+  இந்த முழு தமிழ்99 பயிற்சி மென்பொருள் ஒரே <code>index.html</code> கோப்பில் இயங்குகிறது (வெளிப்புற கோப்புகள் தேவையில்லை, அதனால் 404 வராது). உயிரெழுத்து, மெய்யெழுத்து, க-வரிசை உயிர்மெய், கிரந்த எழுத்துகள் மற்றும் அடிப்படைச் சொற்கள் வரிசையாக தானாக மாறும்.
+ </p>
+</section>
+</main>
+
+<footer>MWC Madurai · Tamil 99 Typing Practice</footer>
+
+<script>
+const loginOverlay = document.getElementById('loginOverlay');
+const loginForm = document.getElementById('loginForm');
+const loginUser = document.getElementById('loginUser');
+const loginPass = document.getElementById('loginPass');
+const loginError = document.getElementById('loginError');
+const $ = id => document.getElementById(id);
+
+function isLoggedIn() {
+  return loginOverlay.classList.contains('hidden');
+}
+
+loginForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const u = loginUser.value.trim();
+  const p = loginPass.value;
+  if (!u || !p) {
+    loginError.textContent = 'User ID மற்றும் Password இரண்டையும் உள்ளிடவும்.';
+    return;
+  }
+  if (u === 'mwcmadurai' && p === 'Boss') {
+    loginError.textContent = '';
+    loginOverlay.classList.add('hidden');
+    start();
+  } else {
+    loginError.textContent = 'User ID அல்லது Password தவறு. மீண்டும் முயற்சிக்கவும்.';
+    loginPass.value = '';
+    loginPass.focus();
+  }
+});
+
+const rows = [
+ [{k:'q',s:'Q',t:'ஆ',st:'ஃ'},{k:'w',s:'W',t:'ஈ',st:'-'},{k:'e',s:'E',t:'ஊ',st:'-'},{k:'r',s:'R',t:'ஐ',st:'-'},{k:'t',s:'T',t:'ஏ',st:'-'},{k:'y',s:'Y',t:'ள',st:'ஶ'},{k:'u',s:'U',t:'ற',st:'-'},{k:'i',s:'I',t:'ன',st:'-'},{k:'o',s:'O',t:'ட',st:'-'},{k:'p',s:'P',t:'ண',st:'-'},{k:'[',s:'{',t:'ச',st:'ஜ'},{k:']',s:'}',t:'ஞ',st:'-'}],
+ [{k:'a',s:'A',t:'அ',st:'-'},{k:'s',s:'S',t:'இ',st:'-'},{k:'d',s:'D',t:'உ',st:'-'},{k:'f',s:'F',t:'்',st:'-'},{k:'g',s:'G',t:'எ',st:'-'},{k:'h',s:'H',t:'க',st:'-'},{k:'j',s:'J',t:'ப',st:'-'},{k:'k',s:'K',t:'ம',st:'-'},{k:'l',s:'L',t:'த',st:'-'},{k:';',s:':',t:'ந',st:'-'},{k:"'",s:'"',t:'ய',st:'-'}],
+ [{k:'z',s:'Z',t:'ஔ',st:'-'},{k:'x',s:'X',t:'ஓ',st:'-'},{k:'c',s:'C',t:'ஒ',st:'-'},{k:'v',s:'V',t:'வ',st:'-'},{k:'b',s:'B',t:'ங',st:'-'},{k:'n',s:'N',t:'ல',st:'-'},{k:'m',s:'M',t:'ர',st:'-'},{k:',',s:'<',t:',',st:'ஷ'},{k:'.',s:'>',t:'.',st:'ஸ'},{k:'/',s:'?',t:'ழ',st:'ஹ'}]
+];
+
+const keyMap = {};
+rows.flat().forEach(x => {
+  keyMap[x.k] = x.t;
+  if (x.st && x.st !== '-') keyMap['SHIFT+' + x.k] = x.st;
+});
+keyMap.f = '்';
+
+const lessonOrder = ['vowels', 'consonants', 'uyirmei_ka', 'grantha', 'words', 'all'];
+const lessonNames = {
+  vowels: '1. உயிரெழுத்துகள்',
+  consonants: '2. மெய்யெழுத்துகள்',
+  uyirmei_ka: '3. க-வரிசை உயிர்மெய்',
+  grantha: '4. கிரந்த எழுத்துகள்',
+  words: '5. அடிப்படை தமிழ் சொற்கள்',
+  all: '6. அனைத்து விசைகளும்'
+};
+
+const vowelItems = [
+  {code:'a',label:'அ'},{code:'q',label:'ஆ'},{code:'s',label:'இ'},{code:'w',label:'ஈ'},
+  {code:'d',label:'உ'},{code:'e',label:'ஊ'},{code:'g',label:'எ'},{code:'t',label:'ஏ'},
+  {code:'r',label:'ஐ'},{code:'c',label:'ஒ'},{code:'x',label:'ஓ'},{code:'z',label:'ஔ'}
+];
+
+const consonantItems = [
+  {code:'h',label:'க்',keys:['h','f']},
+  {code:'b',label:'ங்',keys:['b','f']},
+  {code:'[',label:'ச்',keys:['[','f']},
+  {code:']',label:'ஞ்',keys:[']','f']},
+  {code:'o',label:'ட்',keys:['o','f']},
+  {code:'p',label:'ண்',keys:['p','f']},
+  {code:'l',label:'த்',keys:['l','f']},
+  {code:';',label:'ந்',keys:[';','f']},
+  {code:'j',label:'ப்',keys:['j','f']},
+  {code:'k',label:'ம்',keys:['k','f']},
+  {code:"'",label:'ய்',keys:["'",'f']},
+  {code:'m',label:'ர்',keys:['m','f']},
+  {code:'n',label:'ல்',keys:['n','f']},
+  {code:'v',label:'வ்',keys:['v','f']},
+  {code:'/',label:'ழ்',keys:['/','f']},
+  {code:'y',label:'ள்',keys:['y','f']},
+  {code:'u',label:'ற்',keys:['u','f']},
+  {code:'i',label:'ன்',keys:['i','f']}
+];
+
+const uyirmeiKaItems = [
+  {code:'h',label:'க'},{code:'hq',label:'கா'},{code:'hs',label:'கி'},{code:'hw',label:'கீ'},
+  {code:'hd',label:'கு'},{code:'he',label:'கூ'},{code:'hg',label:'கெ'},{code:'ht',label:'கே'},
+  {code:'hr',label:'கை'},{code:'hc',label:'கொ'},{code:'hx',label:'கோ'},{code:'hz',label:'கௌ'}
+];
+
+const granthaItems = [
+  {code:'SHIFT+[',label:'ஜ'},{code:'SHIFT+,',label:'ஷ'},{code:'SHIFT+.',label:'ஸ'},
+  {code:'SHIFT+/',label:'ஹ'},{code:'SHIFT+y',label:'ஶ'},{code:'SHIFT+q',label:'ஃ'}
+];
+
+const wordItems = [
+  {code:'h,l,h',label:'கலக',hint:'H → L → H'},
+  {code:'k,l,h,q',label:'மதகா',hint:'K → L → H → Q'},
+  {code:'v,q,n',label:'வால்',hint:'V → Q → N'}
+];
+
+let sequence = [], index = 0, subStep = 0, correct = 0, wrong = 0, locked = false, autoTimer = null;
+
+function buildKeyboard(){
+  const showShift = $('shiftToggle').checked;
+  const root = $('keyboard');
+  root.innerHTML = '';
+  rows.forEach(row => {
+    const line = document.createElement('div');
+    line.className = 'keyrow';
+    row.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'key';
+      el.dataset.key = item.k;
+      const topChar = showShift ? item.st : item.t;
+      const topLatin = showShift ? item.s : item.k.toUpperCase();
+      el.innerHTML = `<span class="latin">${topLatin}</span><span class="tamil">${topChar}</span>`;
+      line.appendChild(el);
+    });
+    root.appendChild(line);
+  });
+  const line = document.createElement('div');
+  line.className = 'keyrow';
+  const f = document.createElement('div');
+  f.className = 'key';
+  f.dataset.key = 'f';
+  f.innerHTML = '<span class="latin">F</span><span class="tamil">்</span>';
+  line.appendChild(f);
+  const space = document.createElement('div');
+  space.className = 'key spacekey';
+  space.innerHTML = '<span class="latin">SPACE</span><span class="tamil">இடைவேளை</span>';
+  line.appendChild(space);
+  root.appendChild(line);
+}
+
+function getLessonItems(type){
+  if (type === 'vowels') return vowelItems.map(x => ({label:x.label, steps:[x.code], hint:`விசை: ${x.code.toUpperCase()}`}));
+  if (type === 'consonants') return consonantItems.map(x => ({label:x.label, steps:x.keys, hint:`வரிசை: ${x.keys.map(k=>k.toUpperCase()).join(' → ')}`}));
+  if (type === 'uyirmei_ka') return uyirmeiKaItems.map(x => ({label:x.label, steps:x.code.split(''), hint:`வரிசை: ${x.code.toUpperCase().split('').join(' → ')}`}));
+  if (type === 'grantha') return granthaItems.map(x => ({label:x.label, steps:[x.code], hint:`விசை: ${x.code}`}));
+  if (type === 'words') return wordItems.map(x => ({label:x.label, steps:x.code.split(','), hint:x.hint}));
+  return [
+    ...getLessonItems('vowels'),
+    ...getLessonItems('consonants'),
+    ...getLessonItems('uyirmei_ka'),
+    ...getLessonItems('grantha')
+  ];
+}
+
+function getNextLessonKey(){
+  const idx = lessonOrder.indexOf($('lesson').value);
+  return (idx >= 0 && idx < lessonOrder.length - 1) ? lessonOrder[idx + 1] : null;
+}
+
+function goToNextLesson(){
+  const nextKey = getNextLessonKey();
+  if (nextKey) {
+    $('lesson').value = nextKey;
+    start();
+  }
+}
+
+function start(){
+  if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+  sequence = getLessonItems($('lesson').value);
+  index = 0; subStep = 0; correct = 0; wrong = 0; locked = false;
+  $('nextLesson').style.display = 'none';
+  updateStats();
+  showTarget();
+}
+
+function highlightKey(stepCode){
+  document.querySelectorAll('.key').forEach(k => k.classList.remove('active','good','bad'));
+  const baseKey = stepCode.replace('SHIFT+', '');
+  const needShift = stepCode.startsWith('SHIFT+');
+  if (needShift !== $('shiftToggle').checked) {
+    $('shiftToggle').checked = needShift;
+    buildKeyboard();
+  }
+  const el = document.querySelector(`.key[data-key="${CSS.escape(baseKey)}"]`);
+  if (el) el.classList.add('active');
+}
+
+function showTarget(){
+  locked = false;
+  $('message').textContent = '';
+  $('message').className = 'message';
+  $('typed').textContent = '';
+  const item = sequence[index];
+  $('target').textContent = item.label;
+  const stepCode = item.steps[subStep];
+  $('hint').textContent = item.steps.length > 1
+    ? `படி ${subStep + 1}/${item.steps.length} · ${item.hint}`
+    : `விசையை அழுத்தவும் (${stepCode})`;
+  highlightKey(stepCode);
+  $('progress').textContent = `${index + 1} / ${sequence.length}`;
+}
+
+function updateStats(){
+  $('correct').textContent = correct;
+  $('wrong').textContent = wrong;
+  $('accuracy').textContent = (correct + wrong ? Math.round(correct / (correct + wrong) * 100) : 100) + '%';
+  $('progress').textContent = `${Math.min(index + 1, sequence.length)} / ${sequence.length}`;
+}
+
+function finishLesson(){
+  $('target').textContent = '✓';
+  document.querySelectorAll('.key').forEach(k => k.classList.remove('active'));
+  const nextKey = getNextLessonKey();
+  if (nextKey) {
+    $('hint').textContent = `"${lessonNames[$('lesson').value]}" முடிந்தது! அடுத்த வகுப்பு 2 நொடிகளில் தொடங்கும்...`;
+    $('message').textContent = `வாழ்த்துகள்! ${correct} சரி · ${wrong} தவறு`;
+    $('message').className = 'message green';
+    $('nextLesson').textContent = `அடுத்த வகுப்பு: ${lessonNames[nextKey]} →`;
+    $('nextLesson').style.display = 'inline-block';
+    autoTimer = setTimeout(goToNextLesson, 2200);
+  } else {
+    $('hint').textContent = 'அனைத்து வகுப்புகளையும் வெற்றிகரமாக முடித்துவிட்டீர்கள்!';
+    $('message').textContent = `வாழ்த்துகள்! ${correct} சரி · ${wrong} தவறு`;
+    $('message').className = 'message green';
+    $('nextLesson').style.display = 'none';
+  }
+}
+
+function handleKeyEvent(e){
+  if (!isLoggedIn() || locked) return;
+  if (e.target.closest('#loginOverlay') || e.target.matches('input, textarea, select') || e.target.isContentEditable) return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  if (e.key === 'Shift') return;
+  if (e.key === ' ') { e.preventDefault(); return; }
+  if (e.key.length !== 1) return;
+
+  const baseKey = e.key.toLowerCase();
+  const pressedCode = e.shiftKey ? 'SHIFT+' + baseKey : baseKey;
+  const item = sequence[index];
+  const expectedCode = item.steps[subStep];
+
+  e.preventDefault();
+
+  if (pressedCode === expectedCode) {
+    correct++;
+    subStep++;
+    const el = document.querySelector(`.key[data-key="${CSS.escape(baseKey)}"]`);
+    if (el) el.classList.add('good');
+    if (subStep < item.steps.length) {
+      $('typed').textContent = `${item.label} (${subStep}/${item.steps.length})`;
+      $('message').textContent = 'சரி! அடுத்த விசையை அழுத்துங்கள்...';
+      $('message').className = 'message green';
+      highlightKey(item.steps[subStep]);
+      updateStats();
+    } else {
+      locked = true;
+      $('typed').textContent = item.label;
+      $('message').textContent = 'சரியானது! அடுத்த எழுத்திற்கு செல்கிறது...';
+      $('message').className = 'message green';
+      updateStats();
+      autoTimer = setTimeout(() => {
+        subStep = 0;
+        if (index < sequence.length - 1) {
+          index++;
+          showTarget();
+          updateStats();
+        } else {
+          finishLesson();
+        }
+      }, 450);
+    }
+  } else {
+    wrong++;
+    $('message').textContent = `தவறு! எதிர்பார்க்கப்பட்டது: ${expectedCode}`;
+    $('message').className = 'message red';
+    const wrongEl = document.querySelector(`.key[data-key="${CSS.escape(baseKey)}"]`);
+    if (wrongEl) {
+      wrongEl.classList.add('bad');
+      setTimeout(() => wrongEl.classList.remove('bad'), 450);
+    }
+    updateStats();
+  }
+}
+
+document.addEventListener('keydown', handleKeyEvent, true);
+$('nextLesson').addEventListener('click', goToNextLesson);
+$('restart').addEventListener('click', start);
+$('lesson').addEventListener('change', start);
+$('shiftToggle').addEventListener('change', () => { buildKeyboard(); showTarget(); });
+$('show').addEventListener('click', () => {
+  const item = sequence[index];
+  $('hint').textContent = `சரியான விசை: ${item.steps[subStep]} · ${item.label}`;
+});
+
+buildKeyboard();
+start();
+window.addEventListener('DOMContentLoaded', () => loginUser.focus());
+</script>
+</body>
+</html>
